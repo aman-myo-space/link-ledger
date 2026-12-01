@@ -43,36 +43,3 @@ for i,(lab,txt,w) in enumerate([('THE PROBLEM THEY HAD','Agents and mentors coul
     x=0.75+i*6.1; rect(s,x,5.95,5.9,0.95,TINT,0.1,f'Strip {i+1}'); tb(s,x+0.25,6.05,5.4,0.2,lab,10,True,MUT,f'Strip label {i+1}'); tb(s,x+0.25,6.3,5.4,0.55,txt,12,True,INK,f'Strip text {i+1}',spacing=1.05)
 tb(s,0.75,7.05,11,0.25,'Internal use until Mentors Eduserv approves the case study.',10,False,MUT,'Footnote')
 p.save('battlecard_education_mentors_eduserv.pptx')
-# ---------- 10-Day Live Pilot Test ----------
-p=new_prs()
-s=slide(p); head(s,'10-Day Live Pilot Test','What happens each day, from scope to decision.',size=32)
-tb(s,3.25,2.85,4,0.25,'WHAT WE DO',11,True,MUT,'H1'); tb(s,8.0,2.85,4,0.25,'WHAT WE CAPTURE',11,True,MUT,'H2')
-rows=[('Before start','Freeze scope, baseline and sample','Approved scope and success criteria'),('Days 1-2','Connect the real voice and WhatsApp path','End-to-end traces across channels'),('Days 3-4','Run controlled real traffic','Outcome, handoff and failure metrics'),('Days 5-6','Test voice, WhatsApp and human continuity','Trace showing the caller never restarts'),('Days 7-8','Stress corner cases against the agreed scope','Gap report and regression results'),('Day 9','Re-test after improvements','Before and after results, rollback evidence'),('Day 10','Make the production decision','Scorecard, open risks, go or no-go')]
-for i,(a,b,c) in enumerate(rows):
-    y=3.15+i*0.55; line(s,0.75,y,11.83,f'Row line {i+1}'); tb(s,0.75,y+0.15,2.3,0.3,a,14,True,INK,f'Day {i+1}'); tb(s,3.25,y+0.15,4.5,0.35,b,13,False,C('535862'),f'Do {i+1}'); tb(s,8.0,y+0.15,4.6,0.35,c,13,True,INK,f'Capture {i+1}')
-tb(s,0.75,7.12,11,0.25,'No pilot starts without signed measurement rules.',11,False,MUT,'Footnote')
-s=slide(p); head(s,'What we test','Ten things must work on real traffic.',size=32)
-gates=[('Business outcome','The target journey reaches the agreed result.'),('Scale','Voice and WhatsApp capacity meets expected traffic.'),('Channel continuity','Context survives channel changes and human takeover.'),('Recording and transcripts','AI and human conversations are captured with the right controls.'),('Reality check','Gaps between the agreed scope and real calls are found and decided.'),('End-to-end execution','Knowledge, policies and system actions work together.'),('Failure recovery','Retries, fallbacks and handoffs hold under injected failures.'),('Ongoing management','A named manager turns failures into governed improvements.'),('Governance','Consent, data, recording and audit duties are met.'),('Move to production','Pilot assets go live without a rebuild.')]
-for i,(a,b) in enumerate(gates):
-    col=i//5; r=i%5; x=0.75+col*6.0; y=2.85+r*0.82
-    rect(s,x,y,5.8,0.7,TINT,0.12,f'Gate card {i+1}')
-    o=shp(s,MSO_SHAPE.OVAL,x+0.2,y+0.17,0.36,0.36,DARK,name=f'Gate number {i+1}'); tf=o.text_frame; tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0; tf.vertical_anchor=MSO_ANCHOR.MIDDLE
-    pp=tf.paragraphs[0]; pp.alignment=PP_ALIGN.CENTER; rr=pp.add_run(); rr.text=str(i+1); rr.font.size=Pt(11); rr.font.bold=True; rr.font.name=F; rr.font.color.rgb=WHITE
-    tb(s,x+0.75,y+0.1,2.2,0.5,a,13,True,INK,f'Gate name {i+1}'); tb(s,x+2.95,y+0.1,2.7,0.55,b,11,False,SEC,f'Gate text {i+1}',spacing=1.05)
-s=slide(p); head(s,'Scorecard','Fill in on Day 10, with evidence for every gate.',size=32)
-cols=[0.75,4.2,7.2,10.2]; widths=[3.3,2.9,2.9,2.4]
-for x,w,t in zip(cols,widths,['GATE','TARGET (AGREED BEFORE START)','OBSERVED RESULT','PASS OR FAIL']): tb(s,x,2.75,w,0.25,t,10,True,MUT,'Header')
-names=[g[0] for g in gates]
-for i,n in enumerate(names):
-    y=3.0+i*0.38; line(s,0.75,y,11.83,f'Row line {i+1}'); tb(s,cols[0],y+0.09,3.2,0.28,n,12,True,INK,f'Gate {i+1}')
-    for j,x in enumerate(cols[1:]): tb(s,x,y+0.09,widths[j+1]-0.2,0.28,'',12,False,SEC,f'Cell {i+1}-{j+1}')
-line(s,0.75,6.8,11.83,'Total line'); tb(s,0.75,6.88,6,0.3,'Gates passed:      of 10',13,True,INK,'Total')
-s=slide(p); head(s,'Decision','Three outcomes, decided on Day 10.',size=32)
-cards=[('Go live','Every gate passes, with no critical safety, compliance or continuity failure.','Move pilot assets to production with the agreed plan, cost and review cadence.'),('Fix and re-test','Some gates fail, each with a named fix and an owner.','High-severity gaps are resolved or explicitly accepted by the business, then re-tested.'),('Stop','A critical failure stays unresolved.','Close the pilot with the evidence recorded. Nothing carries into production.')]
-for i,(t,a,b) in enumerate(cards):
-    x=0.75+i*4.01; dk=(i==0); rect(s,x,2.9,3.81,3.7,DARK if dk else TINT,0.06,f'Card {i+1}')
-    tb(s,x+0.35,3.2,3.1,0.5,t,24,True,WHITE if dk else INK,f'Outcome {i+1}'); tb(s,x+0.35,3.95,3.1,0.25,'WHEN',10,True,C('71D2DB') if dk else MUT,f'When label {i+1}')
-    tb(s,x+0.35,4.2,3.1,1.0,a,14,True,WHITE if dk else INK,f'When {i+1}',spacing=1.1); tb(s,x+0.35,5.2,3.1,0.25,'THEN',10,True,C('71D2DB') if dk else MUT,f'Then label {i+1}')
-    tb(s,x+0.35,5.45,3.1,1.0,b,13,False,C('C0C3CA') if dk else SEC,f'Then {i+1}',spacing=1.1)
-tb(s,0.75,6.95,11,0.3,'The executive owner makes the call, using the scorecard and the recorded evidence.',12,False,MUT,'Footnote')
-p.save('pilot_10_day_live_test.pptx')
