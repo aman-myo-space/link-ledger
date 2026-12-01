@@ -57,7 +57,7 @@ for x,w,t in zip(cols,widths,['GATE','TARGET (AGREED BEFORE START)','OBSERVED RE
 for i,(n,_) in enumerate(gates):
     y=3.0+i*0.38; line(s,0.75,y,11.83,f'Row line {i+1}'); tb(s,cols[0],y+0.09,3.2,0.28,n,12,True,INK,f'Gate {i+1}')
     for j,x in enumerate(cols[1:]): tb(s,x,y+0.09,widths[j+1]-0.2,0.28,'',12,False,SEC,f'Cell {i+1}-{j+1}')
-line(s,0.75,6.8,11.83,'Total line'); tb(s,0.75,6.88,6,0.3,'Gates passed:      of 10',13,True,INK,'Total')
+line(s,0.75,6.8,11.83,'Total line'); tb(s,0.75,6.88,11.5,0.3,'Gates passed:      of 10        Weighted score:      / 100        Critical gates scored below 3:      ',13,True,INK,'Total')
 # 8 decision matrix
 s=slide(p); head(s,'Decision matrix','Total score and critical gates decide together.',size=32)
 cols=[('Preferred','80 to 100','Zero gaps','Proven production fit',True),('Shortlist','65 to 79.9','Zero gaps','Strong candidate',False),('Conditional','50 to 64.9','Zero gaps','Fix before going further',False),('Reject','Below 50','Any gate below 3','Material operating risk',False)]
@@ -69,11 +69,11 @@ for i,(a,sc,cg,m,dk) in enumerate(cols):
 foot(s,'Use the total only after checking the critical gates.')
 # 9 decisions
 s=slide(p); head(s,'Decision','Three outcomes, decided on Day 10.',size=32)
-cards=[('Go live','Every gate passes, with no critical safety, compliance or continuity failure.','Move pilot assets to production with the agreed plan, cost and review cadence.'),('Fix and re-test','Some gates fail, each with a named fix and an owner.','High-severity gaps are resolved or explicitly accepted by the business, then re-tested.'),('Stop','A critical failure stays unresolved.','Close the pilot with the evidence recorded. Nothing carries into production.')]
+cards=[('Go live','Weighted score of 65 or more, with zero critical gate gaps.','Preferred (80 to 100) is a proven production fit. Shortlist (65 to 79.9) is a strong candidate. Move to production with the agreed plan.'),('Fix and re-test','Weighted score of 50 to 64.9, with zero critical gate gaps.','Remediation required. Fix the named gaps, re-test and re-score before any go-live.'),('Stop','Weighted score below 50, or any critical gate scored below 3.','Material operating risk. Close the pilot with the evidence recorded.')]
 for i,(t,a,b) in enumerate(cards):
     x=0.75+i*4.01; dk=(i==0); rect(s,x,2.9,3.81,3.7,DARK if dk else TINT,0.06,f'Card {i+1}')
     tb(s,x+0.35,3.2,3.1,0.5,t,24,True,WHITE if dk else INK,f'Outcome {i+1}'); tb(s,x+0.35,3.95,3.1,0.25,'WHEN',10,True,C('71D2DB') if dk else MUT,f'When label {i+1}')
     tb(s,x+0.35,4.2,3.1,1.0,a,14,True,WHITE if dk else INK,f'When {i+1}',spacing=1.1); tb(s,x+0.35,5.2,3.1,0.25,'THEN',10,True,C('71D2DB') if dk else MUT,f'Then label {i+1}')
     tb(s,x+0.35,5.45,3.1,1.0,b,13,False,C('C0C3CA') if dk else SEC,f'Then {i+1}',spacing=1.1)
-foot(s,'Matrix link: Preferred or Shortlist leads to Go live, Conditional to Fix and re-test, Reject to Stop. The executive owner makes the call.')
+foot(s,'Thresholds from the AI Agent Vendor Evaluation Scorecard decision rule. The executive owner makes the call.')
 p.save('pilot_10_day_live_test.pptx')
