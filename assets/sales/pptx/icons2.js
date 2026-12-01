@@ -1,0 +1,7 @@
+const pw=require('playwright');
+const I={phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>'};
+const C={navy:'#343E55',green:'#067647',teal:'#27ABB8'};
+const jobs=[['phone','navy'],['msg','navy'],['users','navy'],['clock','navy'],['x','navy'],['check','green'],['phone','teal']];
+(async()=>{const b=await pw.chromium.launch();const p=await b.newPage({viewport:{width:96,height:96},deviceScaleFactor:3});
+for(const [k,c] of jobs){await p.setContent(`<body style="margin:0;background:transparent"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${C[c]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;padding:20px;box-sizing:border-box">${I[k]}</svg></body>`);await p.screenshot({path:`i_${k}_${c}.png`,omitBackground:true});}
+await b.close()})()
